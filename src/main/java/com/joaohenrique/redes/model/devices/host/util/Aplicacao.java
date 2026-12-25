@@ -1,6 +1,6 @@
-package com.joaohenrique.redes.model.devices.pc.util;
+package com.joaohenrique.redes.model.devices.host.util;
 
-import com.joaohenrique.redes.model.devices.pc.PC;
+import com.joaohenrique.redes.model.devices.host.Host;
 
 import java.util.Scanner;
 
@@ -23,7 +23,7 @@ public abstract class Aplicacao {
         this.id = id;
     }
 
-    public void executar(Scanner tc, PC proprioPc){
+    public void executar(Scanner tc, Host proprioHost){
         System.out.println("Executando " + this.getNome());
     }
 }

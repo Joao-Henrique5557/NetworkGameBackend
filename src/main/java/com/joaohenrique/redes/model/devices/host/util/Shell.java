@@ -1,6 +1,6 @@
-package com.joaohenrique.redes.model.devices.pc.util;
+package com.joaohenrique.redes.model.devices.host.util;
 
-import com.joaohenrique.redes.model.devices.pc.PC;
+import com.joaohenrique.redes.model.devices.host.Host;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20,7 +20,7 @@ public class Shell extends Aplicacao {
     }
 
     @Override
-    public void executar(Scanner tc,  PC proprioPc){
+    public void executar(Scanner tc,  Host proprioHost){
         Boolean isRunning = true;
         String comamd = "";
         String flags = "";
@@ -44,7 +44,7 @@ public class Shell extends Aplicacao {
             } else {
                 for(Comando comando : comandos) {
                     if (comando.getNome().equals(comamd)) {
-                        comando.executar(comando.getNome(), flags, args, proprioPc);
+                        comando.executar(comando.getNome(), flags, args, proprioHost);
                         isRunning = false;
                     }
                 }

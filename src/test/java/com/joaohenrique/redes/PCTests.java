@@ -1,6 +1,6 @@
 package com.joaohenrique.redes;
 
-import com.joaohenrique.redes.model.devices.pc.PC;
+import com.joaohenrique.redes.model.devices.host.Host;
 
 import java.util.Scanner;
 
@@ -8,8 +8,8 @@ public class PCTests {
     static void main() {
         Scanner sc = new Scanner(System.in);
 
-        PC pc1 = new PC();
+        Host host1 = new Host();
 
-        pc1.abrirAplicacao(sc);
+        host1.abrirAplicacao(sc);
     }
 }

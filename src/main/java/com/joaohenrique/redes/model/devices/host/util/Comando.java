@@ -1,6 +1,6 @@
-package com.joaohenrique.redes.model.devices.pc.util;
+package com.joaohenrique.redes.model.devices.host.util;
 
-import com.joaohenrique.redes.model.devices.pc.PC;
+import com.joaohenrique.redes.model.devices.host.Host;
 
 import java.util.List;
 
@@ -19,12 +19,12 @@ public class Comando {
         this.nome = nome;
     }
 
-    public void executar(String comando, String operacao, List<String> args, PC proprioPc) {
+    public void executar(String comando, String operacao, List<String> args, Host proprioHost) {
         switch (comando){
             case "ipconfig":
                 System.out.println("===========Executando ipconfig=================");
-                System.out.println(proprioPc.interfase.getType() + proprioPc.interfase.getEnderecoFisico());
-                System.out.println("       IPV4 Adress .............................. " + proprioPc.interfase.getIpv4Address());
+                System.out.println(proprioHost.interfase.getType() + proprioHost.interfase.getEnderecoFisico());
+                System.out.println("       IPV4 Adress .............................. " + proprioHost.interfase.getIpv4Address());
                 break;
             case "ping":
                 break;
