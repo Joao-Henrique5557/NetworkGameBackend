@@ -1,6 +1,6 @@
-package com.joaohenrique.redes.model.pc;
+package com.joaohenrique.redes.model.devices.pc.util;
 
-import com.joaohenrique.redes.model.pc.PC;
+import com.joaohenrique.redes.model.devices.pc.PC;
 
 import java.util.Scanner;
 

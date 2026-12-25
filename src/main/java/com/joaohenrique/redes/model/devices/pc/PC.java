@@ -1,8 +1,8 @@
-package com.joaohenrique.redes.model.pc;
+package com.joaohenrique.redes.model.devices.pc;
 
-import com.joaohenrique.redes.model.pc.Aplicacao;
-import com.joaohenrique.redes.model.pc.Browser;
-import com.joaohenrique.redes.model.pc.Shell;
+import com.joaohenrique.redes.model.devices.pc.util.Aplicacao;
+import com.joaohenrique.redes.model.devices.pc.util.Browser;
+import com.joaohenrique.redes.model.devices.pc.util.Shell;
 import com.joaohenrique.redes.model.redes.Interface;
 import com.joaohenrique.redes.model.redes.Port;
 
