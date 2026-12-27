@@ -10,10 +10,14 @@ public class PCTests {
         Scanner sc = new Scanner(System.in);
 
         Desktop desktop = new Desktop();
-//        desktop.listarAplicacoes();
-//        desktop.abrirAplicacao(sc);
+        desktop.listarAplicacoes();
+        //desktop.abrirAplicacao(sc);
 
-        desktop.instalarAplicacao(sc);
-        System.out.println(desktop.getAplicacoes().get(2));
+
+//       desktop.instalarAplicacao(sc);
+//       System.out.println(desktop.getAplicacoes().get(1).getNome());
+//       System.out.println(desktop.getAplicacoes().get(1).getIsInstalled());
+
+
     }
 }

@@ -10,6 +10,8 @@ import java.util.Scanner;
 public class Browser extends Aplicacao {
     public Browser(){
         setNome("Browser");
+        setId(1);
+        setIsInstalled(false);
     }
 
     @Override

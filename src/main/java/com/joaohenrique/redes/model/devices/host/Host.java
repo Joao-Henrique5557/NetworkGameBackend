@@ -18,15 +18,28 @@ public abstract class Host {
     public List<Interface> interfases = new ArrayList<>();
     private Host proprioHost;
     private int id;
-    private List<Aplicacao> aplicacoes = new ArrayList<Aplicacao>();
+    private List<Aplicacao>aplicacoes = new ArrayList<Aplicacao>();
 
     private EndDevices endDeviceType;
+
+    public EndDevices getEndDeviceType() {
+        return endDeviceType;
+    }
+
+    public List<Interface> getInterfases() {
+        return interfases;
+    }
+
+    public Shell getShell() {
+        return shell;
+    }
 
     public Host(EndDevices endDevice, int quantInterfaces) {
         // shell
         shell = new Shell();
-        shell.setId(1);
+        Browser browser = new Browser();
         aplicacoes.add(shell);
+        aplicacoes.add(browser);
 
         // interfaces
         for (int i = 0; i < quantInterfaces; i++) {
@@ -41,14 +54,9 @@ public abstract class Host {
     }
 
     public void listarAplicacoes(){
-        if (aplicacoes.isEmpty()) {
-            System.out.println("Sem nenhum app instalado!");
-            return;
-        }
-
         System.out.println("===========================");
         for (Aplicacao aplicacao : aplicacoes) {
-            System.out.println(aplicacao.getNome() + "(" + aplicacao.getId() + ")");
+            System.out.println(aplicacao.getNome() + "(" + aplicacao.getId() + "): installed? " + aplicacao.getIsInstalled());
         }
         System.out.println("===========================");
     }
@@ -59,39 +67,36 @@ public abstract class Host {
         tc.nextLine(); // quebra de linha
 
         for (Aplicacao aplicacao : aplicacoes) {
-            if (aplicacao.getId() == id){
+            if (aplicacao.getId() == id && aplicacao.getIsInstalled()) {
                 aplicacao.executar(tc, proprioHost);
+                break;
+            } else if (aplicacao.getId() == id && aplicacao.getIsInstalled() == false) {
+                System.out.println("App não instalado!");
+                break;
             }
         }
     }
 
     public void instalarAplicacao(Scanner tc){
-            List<Aplicacao> aplicacoesDisponiveis = new ArrayList<>();
 
-            if (endDeviceType == EndDevices.DESKTOP) {
-                Browser browser = new Browser();
-                browser.setId(2);
-                aplicacoesDisponiveis.add(browser);
-            }
-
-            for (Aplicacao aplicacao : aplicacoesDisponiveis) {
+        for (Aplicacao aplicacao : aplicacoes) {
+            if (aplicacao.getIsInstalled() == false) {
                 System.out.println("Você pode instalar: " + aplicacao.getNome() + "(" + aplicacao.getId() + ")");
             }
+        }
 
-            Boolean resposta1 = true;
-            while (resposta1){
-                System.out.print("Deseja instalar algum? ");
-                String resposta2 =  tc.nextLine();
-                if (resposta2.equals("2")) {
-                    Browser browser = new Browser();
-                    browser.setId(2);
-                    aplicacoes.add(browser);
-                    System.out.println(browser.getNome() + " instalado.");
-                    aplicacoesDisponiveis.remove(browser);
-                } else if (resposta2.equals("q")) {
-                    resposta1 = false;
-                }
+        Boolean resposta1 = true;
+        while (resposta1){
+            System.out.print("Deseja instalar algum? ");
+            String resposta2 =  tc.nextLine();
+            if (resposta2.equals("1") && aplicacoes.get(Integer.parseInt(resposta2)).getIsInstalled() == false && proprioHost.getEndDeviceType() == EndDevices.DESKTOP ) {
+                Browser browser = new Browser();
+                aplicacoes.get(Integer.parseInt(resposta2)).setIsInstalled(true);
+                System.out.println(browser.getNome() + " instalado.");
+            } else if (resposta2.equals("q")) {
+                resposta1 = false;
             }
+        }
     }
 
     public void setAplicacoes(List<Aplicacao> aplicacoes) {
