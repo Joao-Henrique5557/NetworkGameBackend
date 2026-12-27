@@ -1,6 +1,7 @@
 package com.joaohenrique.redes.model.devices.host.util;
 
 import com.joaohenrique.redes.model.devices.host.Host;
+import com.joaohenrique.redes.model.redes.Interface;
 
 import java.util.List;
 
@@ -23,8 +24,11 @@ public class Comando {
         switch (comando){
             case "ipconfig":
                 System.out.println("===========Executando ipconfig=================");
-                System.out.println(proprioHost.interfase.getType() + proprioHost.interfase.getEnderecoFisico());
-                System.out.println("       IPV4 Adress .............................. " + proprioHost.interfase.getIpv4Address());
+                for (Interface interfase: proprioHost.interfases){
+                    System.out.println(interfase.getType() + interfase.getEnderecoFisico());
+                    System.out.println("        ipv4Address: " + interfase.getIpv4Address());
+                    System.out.println(" ");
+                }
                 break;
             case "ping":
                 break;

@@ -1,6 +1,7 @@
 package com.joaohenrique.redes;
 
 import com.joaohenrique.redes.model.devices.host.Host;
+import com.joaohenrique.redes.model.devices.host.enddevices.Desktop;
 
 import java.util.Scanner;
 
@@ -8,8 +9,11 @@ public class PCTests {
     static void main() {
         Scanner sc = new Scanner(System.in);
 
-        Host host1 = new Host();
+        Desktop desktop = new Desktop();
+//        desktop.listarAplicacoes();
+//        desktop.abrirAplicacao(sc);
 
-        host1.abrirAplicacao(sc);
+        desktop.instalarAplicacao(sc);
+        System.out.println(desktop.getAplicacoes().get(2));
     }
 }

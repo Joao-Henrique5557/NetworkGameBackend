@@ -8,10 +8,10 @@ import org.springframework.web.bind.annotation.RestController;
 import com.joaohenrique.redes.model.devices.host.Host;
 
 @RestController
-@RequestMapping("/api/pc")
-public class PcController {
-    @PostMapping("/cadastrar_pc")
-    public void cadastrarPc(Host host, User user){
+@RequestMapping("/api/host")
+public class HostController {
+    @PostMapping("/cadastrar_host")
+    public void cadastrarHost(Host host, User user){
 
     }
 }

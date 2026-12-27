@@ -1,5 +1,6 @@
 package com.joaohenrique.redes.model.devices.host;
 
+import com.joaohenrique.redes.model.devices.host.enddevices.EndDevices;
 import com.joaohenrique.redes.model.devices.host.util.Aplicacao;
 import com.joaohenrique.redes.model.devices.host.util.Browser;
 import com.joaohenrique.redes.model.devices.host.util.Shell;
@@ -10,33 +11,41 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
-public class Host {
+public abstract class Host {
     private String nome;
     private Scanner tc;
-    private Browser browser;
     private Shell shell;
-    public Interface interfase;
+    public List<Interface> interfases = new ArrayList<>();
     private Host proprioHost;
     private int id;
     private List<Aplicacao> aplicacoes = new ArrayList<Aplicacao>();
 
-    public Host(){
+    private EndDevices endDeviceType;
+
+    public Host(EndDevices endDevice, int quantInterfaces) {
+        // shell
         shell = new Shell();
-        browser = new Browser();
-        interfase = new Interface();
-
         shell.setId(1);
-        browser.setId(2);
-
         aplicacoes.add(shell);
-        aplicacoes.add(browser);
 
-        interfase.setType(Port.FASTETHERNET);
+        // interfaces
+        for (int i = 0; i < quantInterfaces; i++) {
+            Interface interfase = new Interface();
+            interfase.setType(Port.FASTETHERNET);
+            this.interfases.add(interfase);
+        }
 
         this.proprioHost = this;
+
+        this.endDeviceType = endDevice;
     }
 
     public void listarAplicacoes(){
+        if (aplicacoes.isEmpty()) {
+            System.out.println("Sem nenhum app instalado!");
+            return;
+        }
+
         System.out.println("===========================");
         for (Aplicacao aplicacao : aplicacoes) {
             System.out.println(aplicacao.getNome() + "(" + aplicacao.getId() + ")");
@@ -45,8 +54,6 @@ public class Host {
     }
 
     public void abrirAplicacao(Scanner tc){
-        listarAplicacoes();
-
         System.out.print("Digite o id do aplicacao: ");
         int id = tc.nextInt();
         tc.nextLine(); // quebra de linha
@@ -56,6 +63,35 @@ public class Host {
                 aplicacao.executar(tc, proprioHost);
             }
         }
+    }
+
+    public void instalarAplicacao(Scanner tc){
+            List<Aplicacao> aplicacoesDisponiveis = new ArrayList<>();
+
+            if (endDeviceType == EndDevices.DESKTOP) {
+                Browser browser = new Browser();
+                browser.setId(2);
+                aplicacoesDisponiveis.add(browser);
+            }
+
+            for (Aplicacao aplicacao : aplicacoesDisponiveis) {
+                System.out.println("Você pode instalar: " + aplicacao.getNome() + "(" + aplicacao.getId() + ")");
+            }
+
+            Boolean resposta1 = true;
+            while (resposta1){
+                System.out.print("Deseja instalar algum? ");
+                String resposta2 =  tc.nextLine();
+                if (resposta2.equals("2")) {
+                    Browser browser = new Browser();
+                    browser.setId(2);
+                    aplicacoes.add(browser);
+                    System.out.println(browser.getNome() + " instalado.");
+                    aplicacoesDisponiveis.remove(browser);
+                } else if (resposta2.equals("q")) {
+                    resposta1 = false;
+                }
+            }
     }
 
     public void setAplicacoes(List<Aplicacao> aplicacoes) {
@@ -70,17 +106,6 @@ public class Host {
         this.proprioHost = proprioHost;
     }
 
-    public void setInterfase(Interface interfase) {
-        this.interfase = interfase;
-    }
-
-    public void setShell(Shell shell) {
-        this.shell = shell;
-    }
-
-    public void setBrowser(Browser browser) {
-        this.browser = browser;
-    }
 
     public void setTc(Scanner tc) {
         this.tc = tc;
@@ -102,27 +127,11 @@ public class Host {
         return proprioHost;
     }
 
-    public Interface getInterfase() {
-        return interfase;
-    }
-
-    public Shell getShell() {
-        return shell;
-    }
-
-    public Browser getBrowser() {
-        return browser;
-    }
-
     public Scanner getTc() {
         return tc;
     }
 
     public String getNome() {
         return nome;
-    }
-
-    public Host getPC(){
-        return this.proprioHost;
     }
 }
