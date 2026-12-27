@@ -11,9 +11,10 @@ import java.util.Scanner;
  */
 public class Shell extends Aplicacao {
     private List<Comando> comandos = new ArrayList<Comando>();
-
     public Shell(){
         setNome("Shell");
+        setId(0);
+        setIsInstalled(true);
         // definir comandos
         comandos.add(new Comando("ping"));
         comandos.add(new Comando("ipconfig"));

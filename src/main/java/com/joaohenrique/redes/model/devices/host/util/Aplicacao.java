@@ -7,6 +7,7 @@ import java.util.Scanner;
 public abstract class Aplicacao {
     private String nome;
     private int id;
+    private Boolean isInstalled;
 
     public String getNome() {
         return nome;
@@ -25,5 +26,13 @@ public abstract class Aplicacao {
 
     public void executar(Scanner tc, Host proprioHost){
         System.out.println("Executando " + this.getNome());
+    }
+
+    public Boolean getIsInstalled() {
+        return isInstalled;
+    }
+
+    public void setIsInstalled(Boolean isInstalled) {
+        this.isInstalled = isInstalled;
     }
 }
