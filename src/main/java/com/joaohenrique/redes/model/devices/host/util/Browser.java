@@ -16,7 +16,7 @@ public class Browser extends Aplicacao {
 
     @Override
     public void executar(Scanner tc,  Host proprioHost){
-        System.out.print("http://");
+        System.out.print("https://");
         String endereco = tc.nextLine();
         pesquisar(endereco);
     }

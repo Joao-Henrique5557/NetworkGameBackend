@@ -25,9 +25,7 @@ public class Comando {
             case "ipconfig":
                 System.out.println("===========Executando ipconfig=================");
                 for (Interface interfase: proprioHost.interfases){
-                    System.out.println(interfase.getType() + interfase.getEnderecoFisico());
-                    System.out.println("        ipv4Address: " + interfase.getIpv4Address());
-                    System.out.println(" ");
+                    System.out.println(interfase.getType() + interfase.getEnderecoFisico() + "\n        ipv4Address: " + interfase.getIpv4Address() + " ");
                 }
                 break;
             case "ping":

@@ -13,7 +13,6 @@ import java.util.Scanner;
 
 public abstract class Host {
     private String nome;
-    private Scanner tc;
     private Shell shell;
     public List<Interface> interfases = new ArrayList<>();
     private Host proprioHost;
@@ -85,7 +84,7 @@ public abstract class Host {
             }
         }
 
-        Boolean resposta1 = true;
+        boolean resposta1 = true;
         while (resposta1){
             System.out.print("Deseja instalar algum? ");
             String resposta2 =  tc.nextLine();
@@ -111,11 +110,6 @@ public abstract class Host {
         this.proprioHost = proprioHost;
     }
 
-
-    public void setTc(Scanner tc) {
-        this.tc = tc;
-    }
-
     public void setNome(String nome) {
         this.nome = nome;
     }
@@ -132,9 +126,6 @@ public abstract class Host {
         return proprioHost;
     }
 
-    public Scanner getTc() {
-        return tc;
-    }
 
     public String getNome() {
         return nome;
